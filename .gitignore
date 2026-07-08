@@ -1,0 +1,7 @@
+config.local.php
+uploads/
+admin/uploads/
+admin/uploads*/
+user/uploads/
+registration_db (2).sql
+config.local.php

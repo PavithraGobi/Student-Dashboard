@@ -1,0 +1,309 @@
+/* =========================================================
+   CORE DESIGN SYSTEM
+   Shared by /admin and /user. Do not fork this file per page —
+   add page-specific rules in the page's own <style> or css file,
+   and reference these variables/classes instead of hardcoding.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---- color: ink + brass (academic ledger palette) ---- */
+  --ink-900: #14213D;
+  --ink-700: #1F3358;
+  --ink-500: #3A517D;
+  --ink-100: #E7EAF1;
+
+  --brass-600: #A17636;
+  --brass-500: #B98B4E;
+  --brass-300: #E0C89A;
+
+  --paper-000: #FFFFFF;
+  --paper-050: #F3F4F1;
+  --paper-100: #EAEBE6;
+
+  --slate-800: #2B303B;
+  --slate-600: #5B6472;
+  --slate-400: #8891A0;
+
+  --line: #E1E3DE;
+
+  --success: #2E7D5B;
+  --success-bg: #E7F3ED;
+  --danger: #B4432F;
+  --danger-bg: #FBEAE6;
+  --warning: #C08A2E;
+  --warning-bg: #FBF1E1;
+
+  /* ---- type ---- */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ---- spacing scale (8px base) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ---- shape / elevation ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.07);
+  --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.12);
+  --shadow-lg: 0 16px 48px rgba(20, 33, 61, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--slate-800);
+  background: var(--paper-050);
+  margin: 0;
+}
+
+h1, h2, h3 { font-family: var(--font-display); color: var(--ink-900); margin: 0; }
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+a { color: var(--ink-700); }
+
+/* ---------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary { background: var(--ink-900); color: var(--paper-000); }
+.btn-primary:hover { background: var(--ink-700); }
+
+.btn-brass { background: var(--brass-500); color: var(--ink-900); }
+.btn-brass:hover { background: var(--brass-600); color: var(--paper-000); }
+
+.btn-outline { background: transparent; color: var(--ink-900); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--ink-900); }
+
+.btn-danger { background: var(--danger); color: var(--paper-000); }
+
+/* ---------------------------------------------------------
+   FORM ELEMENTS
+   --------------------------------------------------------- */
+.field { margin-bottom: var(--sp-5); text-align: left; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate-600);
+  margin-bottom: var(--sp-2);
+}
+.field .input {
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  color: var(--slate-800);
+  background: var(--paper-000);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field .input:focus {
+  outline: none;
+  border-color: var(--ink-700);
+  box-shadow: 0 0 0 3px var(--ink-100);
+}
+.field-error { color: var(--danger); font-size: 13px; margin-top: var(--sp-1); display: none; }
+.field-hint { font-size: 13px; margin-top: -12px; margin-bottom: var(--sp-4); }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+@media (max-width: 480px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235B6472' stroke-width='1.6' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ---------------------------------------------------------
+   CARDS / SURFACES
+   --------------------------------------------------------- */
+.card {
+  background: var(--paper-000);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--sp-5);
+}
+
+/* ---------------------------------------------------------
+   BADGES
+   --------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+}
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-danger  { background: var(--danger-bg); color: var(--danger); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+/* ---------------------------------------------------------
+   INDEX TABS  (signature component — used for role switching
+   and section switching; styled like catalog-card tabs)
+   --------------------------------------------------------- */
+.index-tabs {
+  display: flex;
+  gap: var(--sp-2);
+}
+.index-tab {
+  position: relative;
+  padding: var(--sp-2) var(--sp-5) var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-400);
+  text-decoration: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--paper-100);
+  border: 1px solid var(--line);
+  border-bottom: none;
+}
+.index-tab::after {
+  /* punched notch, catalog-card detail */
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--paper-050);
+  border: 1px solid var(--line);
+}
+.index-tab.active {
+  background: var(--paper-000);
+  color: var(--ink-900);
+  font-weight: 600;
+  border-color: var(--line);
+}
+.index-tab.active::after { background: var(--brass-500); border-color: var(--brass-600); }
+
+/* ---------------------------------------------------------
+   AUTH SPLIT LAYOUT (login / register pages)
+   --------------------------------------------------------- */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+.auth-side {
+  background: var(--ink-900);
+  color: var(--paper-050);
+  position: relative;
+  overflow: hidden;
+  padding: var(--sp-8) var(--sp-7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.auth-side .brand {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-300);
+}
+.auth-side h1 {
+  position: relative;
+  z-index: 2;
+  color: var(--paper-000);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  max-width: 9.5em;
+}
+.auth-side p {
+  position: relative;
+  z-index: 2;
+  color: var(--ink-100);
+  font-size: 15px;
+  max-width: 30em;
+  line-height: 1.6;
+}
+
+.auth-main {
+  background: var(--paper-050);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+.auth-card.wide { max-width: 460px; }
+.auth-card .card {
+  border-top-left-radius: 0;
+  padding: var(--sp-6) var(--sp-6) var(--sp-5);
+}
+.auth-card h2 {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: var(--sp-1);
+}
+.auth-card .sub {
+  color: var(--slate-600);
+  font-size: 14px;
+  margin-bottom: var(--sp-6);
+}
+.auth-foot {
+  text-align: center;
+  margin-top: var(--sp-5);
+  font-size: 13px;
+  color: var(--slate-600);
+}
+.auth-foot a { color: var(--ink-700); font-weight: 600; text-decoration: none; }
+.auth-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-side { display: none; }
+  .auth-main { padding: var(--sp-5); }
+}
