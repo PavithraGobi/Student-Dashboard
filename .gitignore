@@ -1,7 +1,16 @@
-config.local.php
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated files
+vendor/
+node_modules/
+*.log
+*.tmp
+.DS_Store
+
+# User uploads
 uploads/
 admin/uploads/
-admin/uploads*/
 user/uploads/
-registration_db (2).sql
-config.local.php
