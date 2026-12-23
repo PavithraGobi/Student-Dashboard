@@ -25,15 +25,27 @@ Student Dashboard is a PHP and MySQL web application built during my first inter
 
 ## Screenshots
 
+**Student dashboard**
+
 ![Student dashboard](docs/screenshots/dashboard.jpg)
+
+**Notifications**
 
 ![Notifications](docs/screenshots/notifications.jpg)
 
+**Exams**
+
 ![Exams](docs/screenshots/exams.jpg)
+
+**Admin dashboard**
 
 ![Admin dashboard](docs/screenshots/admin-dashboard.jpg)
 
+**Manage subjects**
+
 ![Manage subjects](docs/screenshots/manage-subjects.jpg)
+
+**Manage assignments**
 
 ![Manage assignments](docs/screenshots/manage-assignments.jpg)
 
