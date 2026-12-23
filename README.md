@@ -23,6 +23,14 @@ Student Dashboard is a PHP and MySQL web application built during my first inter
 - Media uploads
 - Profile, privacy, and password settings
 
+## Screenshots
+
+![User login](docs/screenshots/user-login.png)
+
+![Register](docs/screenshots/register.png)
+
+![Admin login](docs/screenshots/admin-login.png)
+
 ## Tech stack
 
 - PHP
